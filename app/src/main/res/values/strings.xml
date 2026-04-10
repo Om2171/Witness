@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">witness</string>
+    <string name="recording_notification_channel_name">Recording Service</string>
+    <string name="recording_notification_channel_desc">Notification channel for the background recording service</string>
+    <string name="notification_title">Recording Video</string>
+    <string name="notification_text">witness is active.</string>
+    <string name="permissions_needed_title">Permissions Required</string>
+    <string name="permissions_needed_message">This app needs Camera and Audio Recording permissions to record video. Please grant them.</string>
+    <string name="permissions_granted">Permissions granted. Ready to record.</string>
+    <string name="permissions_denied">Permissions denied. Cannot record video.</string>
+    <string name="recording_started">Recording started.</string>
+    <string name="recording_stopped">Recording stopped.</string>
+    <string name="recording_failed">Recording failed to start.</string>
+    <string name="error_camera_open">Error opening camera.</string>
+    <string name="error_media_recorder_prepare">Failed to prepare MediaRecorder.</string>
+    <string name="error_create_capture_session">Failed to create camera capture session.</string>
+    <string name="file_saved_at">Video saved to: %1$s</string>
+    <string name="description">An Emergency camera app that lets you record in the background (cloud storage and alerts in development.)</string>
+</resources>
