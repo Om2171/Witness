@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.application.Witness;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -152,5 +153,54 @@ public class VideoListActivity extends AppCompatActivity implements VideoAdapter
         // Reloading here ensures list is updated if user recorded new videos
         // and came back. Could be optimized if performance is an issue.
         loadVideoFiles();
+    }
+
+    @Override
+    public void onDeleteClick(int position, File videoFile) {
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Video")
+                .setMessage("Are you sure you want to delete this video?")
+                .setPositiveButton("Delete", (dialog, which) -> {
+                    if (videoFile.exists() && videoFile.delete()) {
+                        videoFileList.remove(position); // Make sure 'videoFiles' matches your list variable name in Activity
+                        videoAdapter.notifyItemRemoved(position);
+                        videoAdapter.notifyItemRangeChanged(position, videoFileList.size());
+                        Toast.makeText(this, "Deleted successfully", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, "Failed to delete file", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+    @Override
+    public void onShareClick(File videoFile) {
+        if (videoFile != null && videoFile.exists()) {
+            try {
+                // Generate standard secure content URI via FileProvider configuration authority
+                android.net.Uri videoUri = androidx.core.content.FileProvider.getUriForFile(
+                        this,
+                        getApplicationContext().getPackageName() + ".fileprovider",
+                        videoFile
+                );
+
+                // Construct standard explicit system MIME-typed action intent
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("video/mp4");
+                shareIntent.putExtra(Intent.EXTRA_STREAM, videoUri);
+
+                // Explicitly grant temporary read clearance flags to receiving framework handlers
+                shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                // Launch native Android system chooser share panel UI
+                startActivity(Intent.createChooser(shareIntent, "Share Video via"));
+
+            } catch (IllegalArgumentException e) {
+                Toast.makeText(this, "Error sharing file mapping provider paths.", Toast.LENGTH_SHORT).show();
+                e.printStackTrace();
+            }
+        } else {
+            Toast.makeText(this, "File error: Video does not exist.", Toast.LENGTH_SHORT).show();
+        }
     }
 }

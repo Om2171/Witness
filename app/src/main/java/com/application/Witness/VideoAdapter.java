@@ -1,26 +1,27 @@
-package com.example.myapplication;
-
+package com.application.Witness;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.io.File;
-import java.util.List;
-import java.util.Locale;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
+import java.util.Locale;
 
 public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHolder> {
 
     private final List<File> videoFiles;
     private final OnItemClickListener listener;
 
-    // Interface for click events
     public interface OnItemClickListener {
         void onItemClick(File videoFile);
+        void onDeleteClick(int position, File videoFile);
+        void onShareClick(File videoFile); // Added for sharing
     }
 
     public VideoAdapter(List<File> videoFiles, OnItemClickListener listener) {
@@ -47,24 +48,45 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
         return videoFiles.size();
     }
 
-    // ViewHolder class
     static class VideoViewHolder extends RecyclerView.ViewHolder {
         private final TextView textViewFileName;
+        private final ImageButton btnDeleteVideo;
+        private final ImageButton btnShareVideo; // Added
 
         VideoViewHolder(@NonNull View itemView) {
             super(itemView);
             textViewFileName = itemView.findViewById(R.id.textViewFileName);
+            btnDeleteVideo = itemView.findViewById(R.id.btnDeleteVideo);
+            btnShareVideo = itemView.findViewById(R.id.btnShareVideo); // Added
         }
 
         void bind(final File videoFile, final OnItemClickListener listener) {
-            // Show filename and maybe size/date
             long fileSizeInMB = videoFile.length() / (1024 * 1024);
             String lastModified = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
                     .format(new Date(videoFile.lastModified()));
             String displayText = String.format(Locale.getDefault(), "%s\n(%d MB, %s)",
                     videoFile.getName(), fileSizeInMB, lastModified);
             textViewFileName.setText(displayText);
+
             itemView.setOnClickListener(v -> listener.onItemClick(videoFile));
+
+            if (btnDeleteVideo != null) {
+                btnDeleteVideo.setOnClickListener(v -> {
+                    int position = getAdapterPosition();
+                    if (position != RecyclerView.NO_POSITION) {
+                        listener.onDeleteClick(position, videoFile);
+                    }
+                });
+            }
+
+            // Hooking up share button handler listener click events
+            if (btnShareVideo != null) {
+                btnShareVideo.setOnClickListener(v -> {
+                    if (listener != null) {
+                        listener.onShareClick(videoFile);
+                    }
+                });
+            }
         }
     }
 }

@@ -15,5 +15,7 @@
     <string name="error_media_recorder_prepare">Failed to prepare MediaRecorder.</string>
     <string name="error_create_capture_session">Failed to create camera capture session.</string>
     <string name="file_saved_at">Video saved to: %1$s</string>
-    <string name="description">An Emergency camera app that lets you record in the background (cloud storage and alerts in development.)</string>
+    <string name="description">An emergency camera app.</string>
+    <string name="legal_warning_title">Legal Notice &amp; Ethics</string>
+    <string name="legal_warning_message">Please use this app ethically for evidence collection purposes only. Recording individuals without explicit consent is illegal and constitutes a criminal offense under applicable privacy laws.</string>
 </resources>

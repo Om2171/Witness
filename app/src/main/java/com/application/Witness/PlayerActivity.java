@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.application.Witness;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -7,6 +7,8 @@ import android.widget.Toast;
 import android.widget.VideoView;      // Import VideoView
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.application.Witness.R;
 
 public class PlayerActivity extends AppCompatActivity {
 

@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.application.Witness;
 
 import org.junit.Test;
 

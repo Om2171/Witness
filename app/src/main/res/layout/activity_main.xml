@@ -62,7 +62,7 @@
             android:layout_width="147dp"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-condensed-medium"
-            android:backgroundTint="@color/purple_200"
+            android:backgroundTint="@color/green_500"
             android:text="Start Recording" />
 
         <Button
@@ -72,7 +72,7 @@
             android:layout_marginTop="20dp"
             android:enabled="false"
             android:fontFamily="sans-serif-condensed-medium"
-            android:backgroundTint="@color/purple_200"
+            android:backgroundTint="@color/red_500"
             android:text="Stop Recording" />
 
         <Button
@@ -81,8 +81,16 @@
             android:fontFamily="sans-serif-condensed-medium"
             android:layout_height="wrap_content"
             android:layout_marginTop="40dp"
-            android:backgroundTint="@color/teal_700"
+            android:backgroundTint="@color/purple_500"
             android:text="Saved Videos" />
+        <Button
+            android:id="@+id/emergencyButton"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:text="Emergency Settings"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/purple_500"
+            />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

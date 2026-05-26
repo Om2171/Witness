@@ -7,7 +7,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" /> <!-- Needed for Foreground Service -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /> <!-- Specify types for Android 10+ -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" /> <!-- Declare camera hardware requirement -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:id="@+id/send_sms_permission" android:name="android.permission.SEND_SMS" />
+    <uses-permission android:id="@+id/access_fine_location_permission" android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:id="@+id/access_coarse_location_permission" android:name="android.permission.ACCESS_COARSE_LOCATION" /><!-- Declare camera hardware requirement -->
     <uses-feature
         android:name="android.hardware.camera.any"
         android:required="true" />
